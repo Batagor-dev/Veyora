@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
 import CardBenefit from "../shared/cardBenefit";
 import { motion, Variants } from "framer-motion";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -41,25 +42,26 @@ const itemVariants: Variants = {
 };
 
 const Benefits = () => {
+  const { t } = useLanguage();
   const benefitItems = [
     {
       id: "01",
-      title: "Your Journey, Your Rules",
-      description: "Break free from the ordinary. Discover handpicked trips designed to match your rhythm and soul's desire for freedom.",
+      title: t.benefits.items[0].title,
+      description: t.benefits.items[0].description,
       color: "bg-sky-400",
       shadow: "shadow-sky-200"
     },
     {
       id: "02",
-      title: "Escape to the Wild",
-      description: "Unplug from the noise and reconnect with the Earth. Experience breathtaking landscapes that make you feel truly alive again.",
+      title: t.benefits.items[1].title,
+      description: t.benefits.items[1].description,
       color: "bg-indigo-500",
       shadow: "shadow-indigo-200"
     },
     {
       id: "03",
-      title: "Collect Moments, Not Things",
-      description: "Turn your 'someday' into 'now'. Dive into vibrant cultures and epic adventures that stay with you long after the tan fades.",
+      title: t.benefits.items[2].title,
+      description: t.benefits.items[2].description,
       color: "bg-emerald-400",
       shadow: "shadow-emerald-200"
     }
@@ -105,13 +107,13 @@ const Benefits = () => {
         className="text-center mb-20"
       >
         <h2 className="text-sm font-black tracking-widest text-secondary uppercase mb-3">
-          Why Choose Us
+          {t.benefits.badge}
         </h2>
         <h3 className="text-4xl md:text-5xl font-bold text-primary mb-6 text-balance">
-          Unforgettable Adventures, <span className="font-latin italic text-secondary">Premium Service.</span>
+          {t.benefits.title} <span className="font-latin italic text-secondary">{t.benefits.titleAccent}</span>
         </h3>
         <p className="text-lg text-secondary/70 max-w-2xl mx-auto font-medium">
-          We combine the beauty of the deep ocean with the warmth of the sunrise to provide you with the most luxurious travel experiences.
+          {t.benefits.subtitle}
         </p>
       </motion.div>
 
@@ -149,7 +151,7 @@ const Benefits = () => {
                 href="/destinations"
                 className="inline-flex items-center justify-center px-10 py-4 bg-accent text-primary font-black rounded-full shadow-[0_20px_50px_rgba(255,195,0,0.3)] hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95"
               >
-                Explore more
+                {t.common.exploreMore}
                 <HiArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </motion.div>

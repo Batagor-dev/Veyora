@@ -3,8 +3,10 @@
 import React from "react";
 import Link from "next/link";
 import { FaFacebook, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const Footer = () => {
+    const { t } = useLanguage();
     const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
         if (href.startsWith("#")) {
             e.preventDefault();
@@ -35,7 +37,7 @@ const Footer = () => {
                             Veyora
                         </Link>
                         <p className="mt-4 text-secondary/80 max-w-xs font-medium">
-                            Providing luxury travel experiences and unforgettable memories across the eastern horizons. Your journey starts here.
+                            {t.footer.description}
                         </p>
                         <div className="flex space-x-5 mt-6">
                             <Link href="#" className="text-secondary/60 hover:text-primary transition-colors">
@@ -53,36 +55,36 @@ const Footer = () => {
                         </div>
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Quick Links</h3>
+                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">{t.footer.quickLinks}</h3>
                         <ul className="mt-4 space-y-4">
                             <li>
                                 <a href="#" onClick={(e) => handleScroll(e, "#")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Home
+                                    {t.navbar.home}
                                 </a>
                             </li>
                             <li>
                                 <a href="#destinations" onClick={(e) => handleScroll(e, "#destinations")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Destinations
+                                    {t.navbar.destinations}
                                 </a>
                             </li>
                             <li>
                                 <a href="#benefits" onClick={(e) => handleScroll(e, "#benefits")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Benefits
+                                    {t.navbar.benefits}
                                 </a>
                             </li>
                             <li>
                                 <a href="#pricing" onClick={(e) => handleScroll(e, "#pricing")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Pricing
+                                    {t.navbar.pricing}
                                 </a>
                             </li>
                         </ul>
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">Support</h3>
+                        <h3 className="text-sm font-bold text-primary uppercase tracking-wider">{t.footer.contactUs}</h3>
                         <ul className="mt-4 space-y-4">
                             <li>
                                 <a href="#contact" onClick={(e) => handleScroll(e, "#contact")} className="text-base text-secondary/70 hover:text-primary font-medium transition-colors">
-                                    Contact Us
+                                    {t.navbar.contact}
                                 </a>
                             </li>
                             <li>
@@ -94,7 +96,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="mt-12 border-t border-sand-beige pt-8 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-base text-secondary/60 font-medium">&copy; {new Date().getFullYear()} Veyora Inc. All rights reserved.</p>
+                    <p className="text-base text-secondary/60 font-medium">&copy; {new Date().getFullYear()} Veyora Inc. {t.footer.rightsReserved}</p>
                     <p className="text-base text-secondary/60 font-medium mt-4 md:mt-0">Designed for premium travelers.</p>
                 </div>
             </div>

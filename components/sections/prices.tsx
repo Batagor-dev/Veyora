@@ -3,6 +3,7 @@
 import React from "react";
 import CardPrice from "../shared/cardPrice";
 import { motion, Variants } from "framer-motion";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -27,43 +28,29 @@ const headerVariants: Variants = {
 };
 
 const Prices = () => {
+  const { t } = useLanguage();
   const packages = [
     {
       id: 1,
-      title: "Labuan Bajo Adventure",
-      price: "IDR 2.5M",
-      features: [
-        "Phinisi Stay",
-        "Snorkeling Gear",
-        "All Meals",
-        "Local Guide"
-      ],
+      title: t.pricing.packages[0].title,
+      price: t.pricing.packages[0].price,
+      features: t.pricing.packages[0].features,
       imageSrc: "/assets/images/price/bajo.jpeg",
       imageAlt: "Labuan Bajo Adventure"
     },
     {
       id: 2,
-      title: "Raja Ampat Paradise",
-      price: "IDR 4.2M",
-      features: [
-        "Resort Stay",
-        "Island Hopping",
-        "Full Board Meals",
-        "Professional Photo"
-      ],
+      title: t.pricing.packages[1].title,
+      price: t.pricing.packages[1].price,
+      features: t.pricing.packages[1].features,
       imageSrc: "/assets/images/price/raja.jpeg",
       imageAlt: "Raja Ampat Paradise"
     },
     {
       id: 3,
-      title: "Banda Neira History",
-      price: "IDR 3.8M",
-      features: [
-        "Boutique Hotel",
-        "Spice Tour",
-        "Snorkeling Trip",
-        "All Logistics"
-      ],
+      title: t.pricing.packages[2].title,
+      price: t.pricing.packages[2].price,
+      features: t.pricing.packages[2].features,
       imageSrc: "/assets/images/price/banda.jpeg",
       imageAlt: "Banda Neira History"
     }
@@ -81,13 +68,13 @@ const Prices = () => {
           className="text-center mb-16"
         >
           <h2 className="text-sm font-black tracking-widest text-secondary uppercase mb-3">
-            Pricing & Packages
+            {t.pricing.badge}
           </h2>
           <h3 className="text-4xl md:text-5xl font-bold text-primary mb-6 text-balance">
-            Choose Your Next, <span className="font-latin italic text-secondary">Great Adventure.</span>
+            {t.pricing.title}
           </h3>
           <p className="text-lg text-secondary/70 max-w-2xl mx-auto font-medium">
-            Explore our carefully curated packages designed to give you the best experience at an unforgettable value.
+            {t.pricing.subtitle}
           </p>
         </motion.div>
 

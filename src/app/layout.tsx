@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Dancing_Script } from "next/font/google";
 import "./globals.css";
 import Navbar from "../../components/shared/navbar";
 import Footer from "../../components/shared/footer";
+import { ClientProviders } from "../../components/shared/client-providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,9 +36,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+        <ClientProviders>
+          <Navbar />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+        </ClientProviders>
       </body>
     </html>
   );

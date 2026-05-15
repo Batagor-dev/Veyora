@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { HiLocationMarker } from 'react-icons/hi';
 import { motion, Variants } from 'framer-motion';
+import { useLanguage } from '../../hooks/useLanguage';
 
 interface CardDestinationProps {
   image: string;
@@ -24,6 +25,7 @@ const itemVariants: Variants = {
 };
 
 const CardDestination: React.FC<CardDestinationProps> = ({ image, name, location }) => {
+  const { t } = useLanguage();
   return (
     <motion.div 
       variants={itemVariants}
@@ -51,7 +53,7 @@ const CardDestination: React.FC<CardDestinationProps> = ({ image, name, location
           </h3>
           
           <div className="mt-4 flex items-center gap-2 opacity-0 translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0 delay-150">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Explore Now</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{t.destinations.exploreNow}</span>
             <div className="h-[1px] w-8 bg-accent" />
           </div>
         </div>

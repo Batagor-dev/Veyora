@@ -3,6 +3,7 @@
 import React from 'react';
 import CardDestination from '../shared/cardDestination';
 import { motion, Variants } from 'framer-motion';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const destinationsData = [
     {
@@ -48,6 +49,7 @@ const headerVariants: Variants = {
 };
 
 const Destinations = () => {
+  const { t } = useLanguage();
   return (
     <section id="destinations" className="py-24 px-6 md:px-12 lg:px-24 bg-sky-white">
       <div className="max-w-7xl mx-auto">
@@ -61,14 +63,14 @@ const Destinations = () => {
         >
             <div className="max-w-2xl">
                 <span className="text-secondary font-black uppercase tracking-widest text-sm mb-3 block">
-                    Top Destinations
+                    {t.destinations.badge}
                 </span>
                 <h2 className="text-4xl md:text-5xl font-bold text-primary text-balance">
-                    Explore Our <span className="font-latin italic text-secondary">Indonesian</span> Wonders
+                    {t.destinations.title}
                 </h2>
             </div>
             <p className="text-secondary/70 text-lg max-w-md font-medium">
-                Discover the breathtaking beauty of the Indonesian archipelago, from crystal clear waters to majestic volcanic landscapes.
+                {t.destinations.subtitle}
             </p>
         </motion.div>
 

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from "next/link";
 import { motion, Variants } from 'framer-motion';
+import { useLanguage } from '../../hooks/useLanguage';
 
 interface CardPriceProps {
   title: string;
@@ -25,11 +26,16 @@ const itemVariants: Variants = {
 };
 
 const CardPrice: React.FC<CardPriceProps> = ({ title, price, features, imageSrc, imageAlt }) => {
+    const { language, t } = useLanguage();
     // Replace with the actual Veyora WhatsApp number
     const whatsappNumber = "6281234567890";
 
-    // Default message
-    const whatsappMessage = encodeURIComponent("Hello Veyora team, I am interested in your holiday packages and would like to get more information.");
+    // Default message based on language
+    const messageText = language === 'id' 
+      ? `Halo tim Veyora, saya tertarik dengan paket ${title} dan ingin mendapatkan informasi lebih lanjut.`
+      : `Hello Veyora team, I am interested in the ${title} package and would like to get more information.`;
+
+    const whatsappMessage = encodeURIComponent(messageText);
 
   return (
     <motion.div 
@@ -51,7 +57,7 @@ const CardPrice: React.FC<CardPriceProps> = ({ title, price, features, imageSrc,
       <div className="relative z-10 flex flex-col gap-6">
         <div>
           <h4 className="text-3xl font-bold text-white mb-2 leading-tight pr-4">{title}</h4>
-          <p className="text-lg font-medium text-white/90">Starts from {price}</p>
+          <p className="text-lg font-medium text-white/90">{t.pricing.startsFrom} {price}</p>
         </div>
 
         <ul className="flex flex-col gap-3 text-white/90 text-sm font-medium">
@@ -69,7 +75,7 @@ const CardPrice: React.FC<CardPriceProps> = ({ title, price, features, imageSrc,
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-6 py-3 bg-accent text-primary font-black rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_15px_30px_rgba(255,195,0,0.3)] hover:bg-white"
               >
-                  Booking Now
+                  {t.common.bookingNow}
               </Link>
       </div>
     </motion.div>

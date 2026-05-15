@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { motion, Variants } from "framer-motion";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -29,11 +30,16 @@ const itemVariants: Variants = {
 };
 
 const Cta = () => {
+  const { language, t } = useLanguage();
   // Replace with the actual Veyora WhatsApp number
   const whatsappNumber = "6281234567890"; 
   
-  // Default message
-  const whatsappMessage = encodeURIComponent("Hello Veyora team, I am interested in your holiday packages and would like to get more information.");
+  // Default message based on language
+  const messageText = language === 'id' 
+    ? "Halo tim Veyora, saya tertarik dengan paket liburan Anda dan ingin mendapatkan informasi lebih lanjut."
+    : "Hello Veyora team, I am interested in your holiday packages and would like to get more information.";
+    
+  const whatsappMessage = encodeURIComponent(messageText);
 
   return (
     <section className="py-24 relative overflow-hidden" id="contact">
@@ -65,13 +71,13 @@ const Cta = () => {
           variants={itemVariants}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          Ready for an Unforgettable <span className="font-latin italic text-accent">Adventure?</span>
+          {t.cta.title} <span className="font-latin italic text-accent">{t.cta.titleAccent}</span>
         </motion.h2>
         <motion.p 
           variants={itemVariants}
           className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10 font-medium"
         >
-          Book your travel package now or consult your dream vacation with our expert team. We are ready to assist you 24/7.
+          {t.cta.description}
         </motion.p>
 
         <motion.div variants={itemVariants} className="flex items-center justify-center">
@@ -82,7 +88,7 @@ const Cta = () => {
             className="inline-flex items-center justify-center px-10 py-4 bg-accent text-primary font-black rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_20px_50px_rgba(255,195,0,0.3)] hover:bg-white"
           >
             <FaWhatsapp className="w-6 h-6 mr-2" />
-            Chat on WhatsApp
+            {t.cta.whatsappChat}
           </Link>
         </motion.div>
       </motion.div>

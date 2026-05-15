@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HiArrowRight, HiStar, HiSparkles } from "react-icons/hi";
 import { motion, Variants } from "framer-motion";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -30,6 +31,7 @@ const itemVariants: Variants = {
 };
 
 const Hero = () => {
+    const { t } = useLanguage();
     const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault();
         const href = e.currentTarget.getAttribute('href');
@@ -87,18 +89,18 @@ const Hero = () => {
                     variants={itemVariants}
                     className="text-5xl md:text-7xl lg:text-6xl font-bold text-white leading-tight mb-4 tracking-tight drop-shadow-2xl"
                 >
-                    <span className="block mb-1">Explore Your</span>
+                    <span className="block mb-1">{t.hero.title1}</span>
                     <span className="block text-white font-latin italic py-2 md:py-3">
-                        Dream Destination
+                        {t.hero.title2}
                     </span>
-                    <span className="block mt-1">With Us.</span>
+                    <span className="block mt-1">{t.hero.title3}</span>
                 </motion.h1>
 
                 <motion.p 
                     variants={itemVariants}
                     className="text-lg md:text-xl text-white/90 mb-6 leading-relaxed max-w-2xl font-medium opacity-90"
                 >
-                    Discover unique experiences and breathtaking landscapes. We provide the best adventure tailored for your duality of spirit.
+                    {t.hero.description}
                 </motion.p>
 
                 <motion.div variants={itemVariants} className="flex items-center space-x-4 mb-8">
@@ -107,7 +109,7 @@ const Hero = () => {
                         onClick={handleScroll}
                         className="inline-flex items-center justify-center px-8 py-4 bg-accent text-primary font-black rounded-full shadow-[0_20px_50px_rgba(255,195,0,0.3)] hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105 active:scale-95"
                     >
-                        Explore more
+                        {t.common.exploreMore}
                         <HiArrowRight className="ml-2 w-5 h-5" />
                     </a>
                 </motion.div>
@@ -120,10 +122,10 @@ const Hero = () => {
 
                     <div className="flex -space-x-3">
                         {[
-                            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&h=100&auto=format&fit=crop",
-                            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&h=100&auto=format&fit=crop",
-                            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&h=100&auto=format&fit=crop",
-                            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&h=100&auto=format&fit=crop"
+                            "/assets/images/users/user-9.png",
+                            "/assets/images/users/user-5.png",
+                            "/assets/images/users/user-6.png",
+                            "/assets/images/users/user-7.png"
                         ].map((src, i) => (
                             <motion.div
                                 key={i}
@@ -159,7 +161,7 @@ const Hero = () => {
                             <span className="ml-2 text-white text-lg font-black">4.9</span>
                         </div>
                         <p className="text-sm text-white/70 font-medium">
-                            Trusted by 12,000+ global travelers
+                            {t.hero.trustedBy}
                         </p>
                     </div>
                 </motion.div>

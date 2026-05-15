@@ -3,18 +3,21 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { HiMenuAlt3, HiX, HiArrowNarrowRight } from "react-icons/hi";
-
-const navLinks = [
-    { name: "Home", href: "#" },
-    { name: "Destinations", href: "#destinations" },
-    { name: "Benefits", href: "#benefits" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Contact", href: "#contact" },
-];
+import { useLanguage } from "../../hooks/useLanguage";
+import LanguageSwitcher from "./languageSwitcher";
 
 const Navbar = () => {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+
+    const navLinks = [
+        { name: t.navbar.home, href: "#" },
+        { name: t.navbar.destinations, href: "#destinations" },
+        { name: t.navbar.benefits, href: "#benefits" },
+        { name: t.navbar.pricing, href: "#pricing" },
+        { name: t.navbar.contact, href: "#contact" },
+    ];
 
     const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
         e.preventDefault();
@@ -49,8 +52,8 @@ const Navbar = () => {
     return (
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${scrolled
-                    ? "bg-sky-white/80 backdrop-blur-lg py-3 shadow-sm border-b border-primary/10"
-                    : "bg-transparent py-5"
+                ? "bg-sky-white/80 backdrop-blur-lg py-3 shadow-sm border-b border-primary/10"
+                : "bg-transparent py-5"
                 }`}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,8 +76,8 @@ const Navbar = () => {
                                 href={link.href}
                                 onClick={(e) => handleScroll(e, link.href)}
                                 className={`text-base font-bold transition-colors duration-300 relative group ${scrolled
-                                        ? "text-secondary hover:text-primary"
-                                        : "text-white/90 hover:text-white"
+                                    ? "text-secondary hover:text-primary"
+                                    : "text-white/90 hover:text-white"
                                     }`}
                             >
                                 {link.name}
@@ -85,18 +88,21 @@ const Navbar = () => {
                     </div>
 
                     {/* Booking Button - Pojok Kanan */}
-                    <div className="flex justify-end items-center space-x-4">
+                    <div className="flex justify-end items-center space-x-2 md:space-x-4">
+                        <div className="hidden sm:block">
+                            <LanguageSwitcher scrolled={scrolled} />
+                        </div>
                         <div className="hidden md:block">
                             <a
                                 href="https://wa.me/6281234567890"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={`inline-flex items-center px-8 py-2.5 font-black rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl ${scrolled
-                                        ? "bg-accent text-primary hover:bg-primary hover:text-accent shadow-accent/20"
-                                        : "bg-accent text-primary hover:bg-white hover:text-primary shadow-accent/30"
+                                    ? "bg-accent text-primary hover:bg-primary hover:text-accent shadow-accent/20"
+                                    : "bg-accent text-primary hover:bg-white hover:text-primary shadow-accent/30"
                                     }`}
                             >
-                                Booking Now
+                                {t.common.bookingNow}
                             </a>
                         </div>
 
@@ -105,10 +111,10 @@ const Navbar = () => {
                             <button
                                 onClick={() => setIsOpen(!isOpen)}
                                 className={`inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors z-[60] ${isOpen
-                                        ? "text-primary"
-                                        : scrolled
-                                            ? "text-primary hover:text-secondary"
-                                            : "text-white hover:text-accent"
+                                    ? "text-primary"
+                                    : scrolled
+                                        ? "text-primary hover:text-secondary"
+                                        : "text-white hover:text-accent"
                                     }`}
                                 aria-expanded="false"
                             >
@@ -160,7 +166,10 @@ const Navbar = () => {
                         </div>
                     </div>
 
-                    <div className="p-6 border-t border-sand-beige bg-sky-white/50">
+                    <div className="p-6 border-t border-sand-beige bg-sky-white/50 space-y-4">
+                        <div className="flex justify-center sm:hidden">
+                            <LanguageSwitcher scrolled={true} />
+                        </div>
                         <a
                             href="https://wa.me/6281234567890"
                             target="_blank"
@@ -168,7 +177,7 @@ const Navbar = () => {
                             onClick={() => setIsOpen(false)}
                             className="block w-full text-center px-6 py-4 text-base font-black text-primary bg-accent rounded-2xl shadow-xl shadow-accent/20 hover:scale-105 active:scale-95 transition-all"
                         >
-                            Booking Now
+                            {t.common.bookingNow}
                         </a>
                     </div>
                 </div>
